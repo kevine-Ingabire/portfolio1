@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ingabire Kevine Portfolio</title>
+
+<style>
+/* ===== Base ===== */
+* {box-sizing: border-box;margin:0;padding:0;}
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  scroll-behavior: smooth;
+  background: #fff;
+  color: #333;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ===== Dark Mode ===== */
+body.dark {
+  background: #121212;
+  color: #e4e4e4;
+}
+body.dark header { background: #1e1e1e; border-bottom: 1px solid #333; }
+body.dark nav a { color: #e4e4e4; }
+body.dark nav a:hover { color: #bb86fc; }
+body.dark .btn { background: #bb86fc; }
+body.dark .btn:hover { background: #9b67d4; }
+body.dark .bar div { background: #bb86fc; }
+body.dark footer { background: #1e1e1e; }
+
+/* ===== Navigation ===== */
+header {
+  background: #fff;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid #eee;
+  transition: background 0.3s, border-color 0.3s;
+}
+nav {
+  max-width: 1100px;
+  margin: auto;
+  padding: 1rem 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+nav .logo {
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #6a4c93;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+nav a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+nav a:hover { color: #6a4c93; }
+
+/* Dark mode toggle button */
+.toggle-btn {
+  background: none;
+  border: 2px solid #6a4c93;
+  color: #6a4c93;
+  padding: 4px 10px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+.toggle-btn:hover {
+  background: #6a4c93;
+  color: #fff;
+}
+body.dark .toggle-btn {
+  border-color: #bb86fc;
+  color: #bb86fc;
+}
+body.dark .toggle-btn:hover {
+  background: #bb86fc;
+  color: #121212;
+}
+
+/* ===== Sections ===== */
+section {
+  padding: 100px 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.home {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 120px;
+  background: #f9f9ff;
+  position: relative;
+  transition: background 0.3s;
+}
+body.dark .home { background: #1e1e1e; }
+
+.intro { max-width: 500px; }
+.intro h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+.intro h3 { color: #6a4c93; margin-top: 0; transition: color 0.3s;}
+body.dark .intro h3 { color: #bb86fc; }
+.intro p { margin: 1rem 0; }
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #6a4c93;
+  color: #fff;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+.btn:hover { background: #59397a; }
+
+.profile-pic img {
+  width: 250px;
+  border-radius: 50%;
+  margin-top: 20px;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 2rem;
+  color: #6a4c93;
+  transition: color 0.3s;
+}
+body.dark h2 { color: #bb86fc; }
+p.center { text-align: center; }
+
+/* ===== Skills ===== */
+.skill { margin-bottom: 20px; }
+.skill p { margin-bottom: 5px; font-weight: 600; }
+.bar {
+  background: #ddd;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 15px;
+}
+.bar div {
+  background: #6a4c93;
+  height: 100%;
+  transition: background 0.3s;
+}
+
+/* ===== About Section ===== */
+.about-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 30px;
+  justify-content: center;
+  margin-top: 30px;
+}
+.about-container img {
+  width: 280px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.about-text { flex: 2; min-width: 280px; }
+.about-stats {
+  display: flex;
+  gap: 30px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+.about-stats div h3 {
+  color:#6a4c93;
+  font-size: 1.5rem;
+}
+body.dark .about-stats div h3 { color:#bb86fc; }
+
+/* ===== Scroll Down Cursor ===== */
+.scroll-down {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2rem;
+  color: #6a4c93;
+  cursor: pointer;
+  animation: bounce 2s infinite;
+}
+body.dark .scroll-down { color: #bb86fc; }
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translate(-50%, 0); }
+  40% { transform: translate(-50%, -10px); }
+  60% { transform: translate(-50%, -5px); }
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #f1f1f1;
+  margin-top: 50px;
+  transition: background 0.3s;
+}
+body.dark footer { background: #1e1e1e; }
+
+/* Responsive */
+@media(max-width: 700px){
+  nav ul { flex-direction: column; gap: 0.5rem; }
+  .home { flex-direction: column; text-align: center; }
+  .about-container { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Navigation ===== -->
+<header>
+  <nav>
+    <div class="logo">Ingabire Kevine</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Contact Me</a></li>
+    </ul>
+    <button class="toggle-btn" id="themeToggle">Dark Mode</button>
+  </nav>
+</header>
+
+<!-- ===== Home ===== -->
+<section id="home" class="home">
+  <div class="intro">
+    <h1>Hi, I'm Ingabire Kevine</h1>
+    <h3>full-stack developer</h3>
+    <p>Turning ideas into fast, user-friendly web solutions</p>
+    <a href="#contact" class="btn">Contact Me</a>
+  </div>
+  <div class="profile-pic">
+    <img src="profile.jpg" alt="Ingabire Kevine">
+  </div>
+
+  <!-- Scroll Down Arrow -->
+  <a href="#about" class="scroll-down">&#x21E3;</a>
+</section>
+
+<!-- ===== About ===== -->
+<section id="about">
+  <h2>About Me</h2>
+  <p class="center">My introduction</p>
+  
+  <div class="about-container">
+    <!-- Profile Picture -->
+    <div>
+      <img src="your-photo.jpg" alt="Ingabire Kevine">
+    </div>
+    
+    <!-- About Info -->
+    <div class="about-text">
+      <p>
+        Web developer, with extensive knowledge and 2 years of experience, 
+        working in web technologies and UI/UX design, delivering quality work.
+      </p>
+      
+      <!-- Stats -->
+      <div class="about-stats">
+        <div>
+          <h3>02+</h3>
+          <p>Years experience</p>
+        </div>
+        <div>
+          <h3>05+</h3>
+          <p>Completed projects</p>
+        </div>
+        <div>
+          <h3>01+</h3>
+          <p>Companies worked</p>
+        </div>
+      </div>
+      
+      <!-- Download CV Button -->
+      <a href="cv.pdf" class="btn">Download CV</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Skills ===== -->
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skill">
+    <p>HTML <span>80%</span></p>
+    <div class="bar"><div style="width:80%"></div></div>
+  </div>
+  <div class="skill">
+    <p>CSS <span>80%</span></p>
+    <div class="bar"><div style="width:80%"></div></div>
+  </div>
+  <div class="skill">
+    <p>JavaScript <span>60%</span></p>
+    <div class="bar"><div style="width:60%"></div></div>
+  </div>
+</section>
+
+<!-- ===== Services ===== -->
+<section id="services">
+  <h2>Services</h2>
+  <p class="center">
+    • Full-stack web development<br>
+    • Responsive UI/UX design<br>
+    • Modern JavaScript solutions
+  </p>
+</section>
+
+<!-- ===== Portfolio ===== -->
+<section id="portfolio">
+  <h2>Portfolio</h2>
+  <p class="center">Showcase of my projects will appear here.</p>
+</section>
+
+<!-- ===== Contact ===== -->
+<section id="contact">
+  <h2>Contact Me</h2>
+  <p class="center">
+    Email: <a href="mailto:yourname@example.com">yourname@example.com</a>
+  </p>
+</section>
+
+<footer>
+  <p>© 2025 Ingabire Kevine</p>
+</footer>
+
+<script>
+  // Toggle dark/light mode
+  const toggleBtn = document.getElementById('themeToggle');
+  toggleBtn.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    toggleBtn.textContent = document.body.classList.contains('dark')
+      ? 'Light Mode' : 'Dark Mode';
+  });
+</script>
+
+</body>
+</html>
